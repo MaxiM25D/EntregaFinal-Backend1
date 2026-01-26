@@ -6,6 +6,7 @@ const ProductSchema = new Schema({
   price: { type: Number, required: true },
   description: { type: String, required: true },
   stock: { type: Number, required: true },
+  category: { type: String, required: true },
 });
 
 ProductSchema.plugin(mongoosePaginate);

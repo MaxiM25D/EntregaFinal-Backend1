@@ -1,0 +1,32 @@
+<h1>Listado de productos</h1>
+
+<div class="grid">
+  {{#each products}}
+    <div class="card">
+      <h3>{{this.name}}</h3>
+      <p>Precio: ${{this.price}}</p>
+
+      <a href="/products/{{this._id}}">Ver detalle</a>
+
+      <form action="/api/carts/{{../cartId}}/products/{{this._id}}" method="POST">
+      <button class="add-to-cart" data-product="{{this._id}}" data-cart="{{../cartId}}">
+          Agregar al carrito
+      </button>
+      </form>
+    </div>
+  {{/each}}
+</div>
+
+<hr>
+
+<div>
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}">⬅ Anterior</a>
+  {{/if}}
+
+  Página {{page}} de {{totalPages}}
+
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}">Siguiente ➡</a>
+  {{/if}}
+</div>

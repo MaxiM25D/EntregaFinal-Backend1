@@ -5,17 +5,30 @@ class ProductManager {
     this.model = model;
   }
 
-  getAll = async () => {
+  getAll = async (page = 1, limit = 10, query, sort) => {
     try {
-      return await this.model.find({});
-    } catch (error) {
-      throw new Error(error);
-    }
-  };
+      const filter = {};
 
-  create = async (body) => {
-    try {
-      return await this.model.create(body);
+      // filtro por categoría o disponibilidad
+      if (query) {
+        if (query === "available") {
+          filter.stock = { $gt: 0 };
+        } else {
+          filter.category = query;
+        }
+      }
+
+      const options = {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        lean: true,
+      };
+
+      if (sort) {
+        options.sort = { price: sort === "asc" ? 1 : -1 };
+      }
+
+      return await this.model.paginate(filter, options);
     } catch (error) {
       throw new Error(error);
     }
@@ -24,6 +37,14 @@ class ProductManager {
   getById = async (id) => {
     try {
       return await this.model.findById(id);
+    } catch (error) {
+      throw new Error(error);
+    }
+  };
+
+  create = async (body) => {
+    try {
+      return await this.model.create(body);
     } catch (error) {
       throw new Error(error);
     }
